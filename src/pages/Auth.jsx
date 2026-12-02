@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function Auth() {
   const [mode, setMode] = useState("login");
-  const { signUp, user, logout, login } = useContext(AuthContext);
+  const { signUp, logout, login } = useContext(AuthContext);
   const {
     register,
     handleSubmit,
@@ -38,7 +38,6 @@ export default function Auth() {
     <div className="page">
       <div className="container">
         <div className="auth-container">
-          {user && <p>Welcome {user.email}</p>}
           <button onClick={logout}>LogOut</button>
           <h1 className="page-title">
             {mode === "signup" ? "Sign Up" : "Login"}
